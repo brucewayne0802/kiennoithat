@@ -121,6 +121,7 @@ export function useProductSelection(product: ProductType) {
     finalPrice,
     fullSize,
     getDimValue,
+    product.image,
   ]);
 
   return {

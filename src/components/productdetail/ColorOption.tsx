@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import styles from "./styles/ColorOption.module.css";
 
 interface ProductColor {
@@ -47,7 +48,13 @@ export default function ColorOption({
             className={activeSelectedColor === color.name ? styles.active : ""}
             onClick={() => handleColorOptionClick(color.name)}
           >
-            <img src={color.image} alt={color.name} />
+            <Image
+              src={color.image}
+              alt={color.name}
+              width={75}
+              height={75}
+              unoptimized
+            />
           </button>
         ))}
       </div>

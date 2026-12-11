@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { orderApi } from "@/api/orderApi";
 import type { OrderDetailResponse } from "@/type/Order";
@@ -24,14 +24,15 @@ export default function OrderDetail() {
   const [message,setMessage]=useState("");
   const [busy,setBusy]=useState(false);
 
-  const load=async()=>{
+  const load=useCallback(async()=>{
     if(!params.productId) return;
     setLoading(true);
     try { setData(await orderApi.getById(params.productId)); }
     catch(e:any) { setMessage(e.response?.data?.message ?? "Không thể tải chi tiết đơn hàng."); }
     finally { setLoading(false); }
-  };
-  useEffect(()=>{ if(user?._id) void load(); },[params.productId,user?._id]);
+  }, [params.productId]);
+
+  useEffect(()=>{ if(user?._id) void load(); },[load,user?._id]);
 
   const requestCancel=async()=>{
     if(!reason.trim()) { setMessage("Vui lòng nhập lý do muốn hủy đơn."); return; }
